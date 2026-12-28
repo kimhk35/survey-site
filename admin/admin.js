@@ -44,7 +44,7 @@
     settings = { is_open: false, consent_text: '(보기용 안내문)', contact: '', consent_version: 1 };
     for (let i = 0; i < 48; i += 1) {
       const answers = {}, base = rnd() * 2;
-      S.sections.forEach((sec) => sec.items.forEach((it) => { answers['q' + it.n] = rnd() < 0.1 ? sec.exceptions[Math.floor(rnd() * sec.exceptions.length)] : Math.max(1, Math.min(5, Math.round(1 + base + rnd() * 2.2))); }));
+      S.sections.forEach((sec) => sec.items.forEach((it) => { answers['q' + it.n] = rnd() < 0.1 && sec.exceptions.length ? sec.exceptions[Math.floor(rnd() * sec.exceptions.length)] : Math.max(1, Math.min(5, Math.round(1 + base + rnd() * 2.2))); }));
       const id = 'demo-' + i; names[id] = '보기 ' + (i + 1);
       rows.push({ id, created_at: new Date(Date.now() - i * 9e6).toISOString(), form_version: S.version, consent_version: 1, duration_sec: 400 + Math.round(rnd() * 900), gender: pick(B[0]), age_group: pick(B[1]), education: pick(B[2]), proxy_read: rnd() < 0.1, help_need: ['had_helper', 'no_helper', 'no_need'][Math.floor(rnd() * 3)], memo: i % 9 ? null : '19번. 금액이 적어서 그냥 넘어갔습니다.', answers });
     }

@@ -217,7 +217,7 @@
       '</div>' +
       '<ul class=\'howto\'>' +
         '<li>문항마다 다섯 가지 가운데 하나를 고릅니다.</li>' +
-        '<li>번호로 답하기 어려우면 문항 아래의 점선 단추를 고릅니다.</li>' +
+        '<li>2부에서 번호로 답하기 어려우면 문항 아래의 점선 단추를 고릅니다.</li>' +
         '<li>글자가 작으면 화면 위쪽의 가 단추로 키울 수 있고, 소리로 듣기를 누르면 문항을 읽어 드립니다.</li>' +
         '<li>중간에 창을 닫아도 이 기기에서는 이어서 답할 수 있습니다.</li>' +
         minutes +
@@ -286,9 +286,9 @@
         '<div class=\'scale\'>' +
           scale.map(function (label, idx) { return optionHTML(k, String(idx + 1), label, String(idx + 1), cur === idx + 1); }).join('') +
         '</div>' +
-        '<div class=\'exc\'><span class=\'exc-title\'>번호로 답하기 어려울 때</span>' +
+        (sec.exceptions.length ? '<div class=\'exc\'><span class=\'exc-title\'>번호로 답하기 어려울 때</span>' +
           sec.exceptions.map(function (ex) { return optionHTML(k, ex, S.exceptions[ex], '', cur === ex); }).join('') +
-        '</div>' +
+        '</div>' : '') +
       '</fieldset>' +
       '<p class=\'missing-msg\'>아직 답하지 않은 문항입니다.</p>' +
       '<button type=\'button\' class=\'linkbtn clear\' data-clear=\'' + it.n + '\'' + (cur === undefined ? ' hidden' : '') + '>선택 지우기</button>' +
