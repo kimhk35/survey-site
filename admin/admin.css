@@ -31,3 +31,4 @@ textarea { width:100%; min-height:16rem; line-height:1.6; } input.w { width:100%
 .warn { border-left:5px solid var(--now); } .err { color:var(--alert); font-weight:700; }
 #tip { position:fixed; z-index:9; max-width:20rem; background:var(--ink); color:#fff; padding:.4rem .7rem; border-radius:6px; font-size:.88rem; pointer-events:none; }
 @media (max-width:640px) { .bar,.axis { grid-template-columns:1fr 3rem; } .bar > div:first-child { grid-column:1/-1; } .axis span:first-child { display:none; } }
+.note { margin-top:.8rem; padding-left:.8rem; border-left:4px solid var(--ink); font-weight:600; }
